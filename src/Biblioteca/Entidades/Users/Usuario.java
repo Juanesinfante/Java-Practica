@@ -1,6 +1,9 @@
 package Biblioteca.Entidades.Users;
 
+import Biblioteca.Entidades.Aparte.Libreria;
 import Biblioteca.Entidades.Materials.Materiales;
+
+import java.util.Objects;
 
 public abstract class Usuario {
     private int idUser;
@@ -12,9 +15,20 @@ public abstract class Usuario {
         this.name = name;
     }
 
-    protected abstract void askMaterial(Materiales material);
+    protected abstract void askMaterial(Materiales materialToLoan);
 
-    protected void returnMaterial() {
+    protected void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
+
+        for (int i = 0; i < library.getLibraryMaterialsList().size(); i++) {
+            if (library.getLibraryMaterialsList().get(i).getIdMaterial() == materialToReturn.getIdMaterial()){
+                materialToReturn.setAvailable(true);
+                userReturning.decrementBorrowedBooks();
+                System.out.println("Se ha devuelto el libro con exito");
+            }
+            else {
+                System.err.println("El libro referenciado no existe en esta libreria");
+            }
+        }
 
     }
     protected int getBorrowedBooksCount() {
@@ -28,4 +42,26 @@ public abstract class Usuario {
     protected void decrementBorrowedBooks() {
         borrowedBooksCount--;
     }
+
+    public int getIdUser() {
+        return idUser;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Usuario usuario = (Usuario) o;
+        return getIdUser() == usuario.getIdUser();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(getIdUser());
+    }
 }
+
+

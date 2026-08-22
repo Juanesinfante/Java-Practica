@@ -3,16 +3,17 @@ package Biblioteca.Entidades.Aparte;
 import Biblioteca.Entidades.Materials.Materiales;
 import Biblioteca.Entidades.Users.Usuario;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class Libreria {
 
     private List<Usuario> libraryUserList = new ArrayList<>();
-    private List<Materiales>libraryMaterialsList = new ArrayList<>();
+    private List<Materiales> libraryMaterialsList = new ArrayList<>();
+    private List<Prestamos> libraryLoanList = new ArrayList<>();
     private String libraryName;
+
+    private int nextLoanId = 1; //Se usa para saber cual ID es el que va siguiente en la lista de prestamos
+
 
     public Libreria(String libraryName) {
         this.libraryName = libraryName;
@@ -26,14 +27,70 @@ public class Libreria {
         return Collections.unmodifiableList(libraryMaterialsList);
     }
 
+    public List<Prestamos> getLibraryLoanList() {
+        return Collections.unmodifiableList(libraryLoanList);
+    }
+
     public String getLibraryName() {
         return libraryName;
     }
 
-    private void modifyUser(Usuario userModify){
-        for (int i= 0 ; i < libraryUserList.size() ; i++) {
-            if(libraryUserList.get(i).getIdUser() == userModify.getIdUser()){
+    public void addLoan(Materiales material, Usuario user) {
+
+        // Se crea el préstamo utilizando el ID actual.
+        Prestamos prestamo = new Prestamos(nextLoanId, material, user);
+        // Se agrega el préstamo a la lista.
+        libraryLoanList.add(prestamo);
+
+        // Se aumenta el ID para el siguiente préstamo.
+        nextLoanId++;
+    }
+    public void removeLoan(int idLoan) {
+        /*
+         * Iterator permite recorrer la lista y eliminar un elemento
+         * de forma segura mientras estamos recorriéndola.
+         */
+        Iterator<Prestamos> iterator = libraryLoanList.iterator();
+
+        /*
+         * hasNext() pregunta si todavía quedan elementos
+         * por recorrer en la lista.
+         */
+        while (iterator.hasNext()) {
+
+            /*
+             * next() obtiene el siguiente préstamo de la lista.
+             */
+            Prestamos prestamo = iterator.next();
+
+            /*
+             * Comparamos el ID del préstamo actual con el ID
+             * que queremos eliminar.
+             */
+            if (prestamo.getIdLoan() == idLoan) {
+                /*
+                 * remove() elimina de la lista el elemento que
+                 * acabamos de obtener mediante next().
+                 */
+                iterator.remove();
+
+                /*
+                 * Como ya encontramos y eliminamos el préstamo,
+                 * no necesitamos seguir recorriendo la lista.
+                 */
+                return;
+            }
+        }
+    }
+
+    private void modifyUser(Usuario userModify) {
+
+        for (int i = 0; i < libraryUserList.size(); i++) {
+
+            if (libraryUserList.get(i).getIdUser() == userModify.getIdUser()) {
+
                 Scanner sc = new Scanner(System.in);
+
                 System.out.print("Ingrese nuevo nombre del usuario: ");
                 String newEstName = sc.nextLine();
 

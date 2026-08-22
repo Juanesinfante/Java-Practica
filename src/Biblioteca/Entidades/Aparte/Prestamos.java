@@ -4,13 +4,13 @@ import Biblioteca.Entidades.Materials.Materiales;
 import Biblioteca.Entidades.Users.Usuario;
 
 public class Prestamos {
-    Usuario userLoan;
-    Materiales materialkLoan;
+    private Usuario userLoan;
+    private Materiales materialLoan;
     private int idLoan;
 
-    public Prestamos(int idLoan, Materiales materialkLoan, Usuario userLoan) {
+    public Prestamos(int idLoan, Materiales materialLoan, Usuario userLoan) {
         this.idLoan = idLoan;
-        this.materialkLoan = materialkLoan;
+        this.materialLoan = materialLoan;
         this.userLoan = userLoan;
     }
 
@@ -19,8 +19,8 @@ public class Prestamos {
         return userLoan;
     }
 
-    public Materiales getMaterialkLoan() {
-        return materialkLoan;
+    public Materiales getMaterialLoan() {
+        return materialLoan;
     }
 
     public int getIdLoan() {
@@ -31,7 +31,7 @@ public class Prestamos {
     public String toString() {
         return "Prestamos{" +
                 "userLoan=" + userLoan +
-                ", materialkLoan=" + materialkLoan +
+                ", materialkLoan=" + materialLoan +
                 ", idLoan=" + idLoan +
                 '}';
     }

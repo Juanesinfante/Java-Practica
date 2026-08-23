@@ -2,6 +2,8 @@ package Biblioteca.Entidades.Aparte;
 
 import Biblioteca.Entidades.Materials.Materiales;
 import Biblioteca.Entidades.Users.Usuario;
+import Biblioteca.Excepciones.ExcesoMaterialesPrestadosException;
+import Biblioteca.Excepciones.MaterialNoDisponibleException;
 
 import java.util.*;
 
@@ -35,15 +37,20 @@ public class Libreria {
         return libraryName;
     }
 
-    public void addLoan(Materiales material, Usuario user) {
+    public void addLoan(Materiales material, Usuario user) throws MaterialNoDisponibleException, ExcesoMaterialesPrestadosException {
+        try {
+            user.askMaterial(material);
+            Prestamos prestamo = new Prestamos(nextLoanId, material, user);
+            libraryLoanList.add(prestamo);
+            // Se aumenta el ID para el siguiente préstamo.
+            nextLoanId++;
+        } catch (MaterialNoDisponibleException e) {
+            throw new MaterialNoDisponibleException("El material no esta disponible" + e.getMessage());
+        } catch (ExcesoMaterialesPrestadosException e) {
+            throw new ExcesoMaterialesPrestadosException("El usuario no puede pedir mas material prestado "+
+                    e.getMessage());
+        }
 
-        // Se crea el préstamo utilizando el ID actual.
-        Prestamos prestamo = new Prestamos(nextLoanId, material, user);
-        // Se agrega el préstamo a la lista.
-        libraryLoanList.add(prestamo);
-
-        // Se aumenta el ID para el siguiente préstamo.
-        nextLoanId++;
     }
     public void removeLoan(int idLoan) {
         /*
@@ -83,23 +90,13 @@ public class Libreria {
         }
     }
 
-    private void modifyUser(Usuario userModify) {
-
-        for (int i = 0; i < libraryUserList.size(); i++) {
-
-            if (libraryUserList.get(i).getIdUser() == userModify.getIdUser()) {
-
-                Scanner sc = new Scanner(System.in);
-
-                System.out.print("Ingrese nuevo nombre del usuario: ");
-                String newEstName = sc.nextLine();
-
-            }
-        }
-    }
-
     public void notifyUpcomingDueDate(Usuario user, String message) {
         user.receiveLoanReminder(message);
     }
+
+    public void addUserToLibrary(Usuario user){
+        libraryUserList.add(user);
+    }
+
 }
 

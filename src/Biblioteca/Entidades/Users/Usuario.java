@@ -2,6 +2,8 @@ package Biblioteca.Entidades.Users;
 
 import Biblioteca.Entidades.Aparte.Libreria;
 import Biblioteca.Entidades.Materials.Materiales;
+import Biblioteca.Excepciones.ExcesoMaterialesPrestadosException;
+import Biblioteca.Excepciones.MaterialNoDisponibleException;
 import Biblioteca.Interfaces.Notificaciones;
 
 import java.util.Objects;
@@ -17,9 +19,13 @@ public abstract class Usuario {
         this.name = name;
     }
 
-    protected abstract void askMaterial(Materiales materialToLoan);
+    public abstract void askMaterial(Materiales materialToLoan) throws ExcesoMaterialesPrestadosException, MaterialNoDisponibleException;
 
-    protected void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
+    public void setBorrowedBooksCount(int borrowedBooksCount) {
+        this.borrowedBooksCount = borrowedBooksCount;
+    }
+
+    void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
 
         for (int i = 0; i < library.getLibraryMaterialsList().size(); i++) {
             if (library.getLibraryMaterialsList().get(i).getIdMaterial() == materialToReturn.getIdMaterial()){

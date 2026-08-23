@@ -27,7 +27,7 @@ public abstract class Materiales {
         return isAvailable;
     }
 
-    protected void setBorrowedDaysCounter(int borrowedDaysCounter) {
+    public void setBorrowedDaysCounter(int borrowedDaysCounter) {
         this.borrowedDaysCounter = borrowedDaysCounter;
     }
 

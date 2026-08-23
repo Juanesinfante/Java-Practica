@@ -15,7 +15,7 @@ public class Estudiante extends Usuario {
     @Override
     public void askMaterial(Materiales material) throws ExcesoMaterialesPrestadosException, MaterialNoDisponibleException {
         int borrowedbooks = getBorrowedBooksCount();
-        if (material.isAvailable() && borrowedbooks <= MAX_LOANABLE){
+        if (material.isAvailable() && borrowedbooks < MAX_LOANABLE){
             incrementBorrowedBooks();
             material.setAvailable(false);
         } else if (getBorrowedBooksCount() > MAX_LOANABLE) {

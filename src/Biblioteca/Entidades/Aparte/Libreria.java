@@ -42,7 +42,6 @@ public class Libreria {
             user.askMaterial(material);
             Prestamos prestamo = new Prestamos(nextLoanId, material, user);
             libraryLoanList.add(prestamo);
-            // Se aumenta el ID para el siguiente préstamo.
             nextLoanId++;
         } catch (MaterialNoDisponibleException e) {
             throw new MaterialNoDisponibleException("El material no esta disponible" + e.getMessage());

@@ -14,9 +14,10 @@ public abstract class Usuario {
     private int borrowedBooksCount;
     private Notificaciones preferredNotifier;
 
-    public Usuario(int idUser, String name) {
+    public Usuario(int idUser, String name /* Notificaciones preferredNotifier */) {
         this.idUser = idUser;
         this.name = name;
+        // this.preferredNotifier = preferredNotifier;
     }
 
     public abstract void askMaterial(Materiales materialToLoan) throws ExcesoMaterialesPrestadosException, MaterialNoDisponibleException;
@@ -25,7 +26,7 @@ public abstract class Usuario {
         this.borrowedBooksCount = borrowedBooksCount;
     }
 
-    void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
+    public void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
 
         for (int i = 0; i < library.getLibraryMaterialsList().size(); i++) {
             if (library.getLibraryMaterialsList().get(i).getIdMaterial() == materialToReturn.getIdMaterial()){

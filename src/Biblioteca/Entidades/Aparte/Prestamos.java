@@ -45,5 +45,4 @@ public class Prestamos {
         return returnDay;
     }
 
-
 }

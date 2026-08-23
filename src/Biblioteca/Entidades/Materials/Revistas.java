@@ -6,7 +6,9 @@ public class Revistas extends Materiales {
     private String publicationMonth;
     private static final int MAX_LOANABLE_DAYS = 7;
 
-    public Revistas(int idMaterial, String tittleMaterial, boolean isAvailable, int numEdition, String publicationMonth) {
+    public Revistas(int idMaterial, String tittleMaterial, boolean isAvailable,
+                    int numEdition, String publicationMonth)
+    {
         super(idMaterial, tittleMaterial, isAvailable);
         this.numEdition = numEdition;
         this.publicationMonth = publicationMonth;

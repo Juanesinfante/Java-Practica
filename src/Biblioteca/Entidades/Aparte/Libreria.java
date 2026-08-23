@@ -41,6 +41,9 @@ public class Libreria {
         try {
             user.askMaterial(material);
             Prestamos prestamo = new Prestamos(nextLoanId, material, user);
+            System.out.println("Prestamo Exitoso");
+            System.out.println("Se ha prestado el material: " + material.getTittleMaterial() + "a: " + user.getName() );
+            System.out.println("Tiene que devolver el material el dia: " + prestamo.getReturnDay());
             libraryLoanList.add(prestamo);
             nextLoanId++;
         } catch (MaterialNoDisponibleException e) {
@@ -95,6 +98,10 @@ public class Libreria {
 
     public void addUserToLibrary(Usuario user){
         libraryUserList.add(user);
+    }
+
+    public void addMaterial(Materiales materialToAdd){
+        libraryMaterialsList.add(materialToAdd);
     }
 
 }

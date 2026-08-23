@@ -1,6 +1,7 @@
 package Biblioteca.Entidades.Users;
 
 import Biblioteca.Entidades.Aparte.Libreria;
+import Biblioteca.Entidades.Aparte.Prestamos;
 import Biblioteca.Entidades.Materials.Materiales;
 import Biblioteca.Excepciones.ExcesoMaterialesPrestadosException;
 import Biblioteca.Excepciones.MaterialNoDisponibleException;
@@ -14,10 +15,10 @@ public abstract class Usuario {
     private int borrowedBooksCount;
     private Notificaciones preferredNotifier;
 
-    public Usuario(int idUser, String name /* Notificaciones preferredNotifier */) {
+    public Usuario(int idUser, String name , Notificaciones preferredNotifier ) {
         this.idUser = idUser;
         this.name = name;
-        // this.preferredNotifier = preferredNotifier;
+        this.preferredNotifier = preferredNotifier;
     }
 
     public abstract void askMaterial(Materiales materialToLoan) throws ExcesoMaterialesPrestadosException, MaterialNoDisponibleException;
@@ -26,18 +27,17 @@ public abstract class Usuario {
         this.borrowedBooksCount = borrowedBooksCount;
     }
 
-    public void returnMaterial(Materiales materialToReturn, Libreria library, Usuario userReturning) {
+    public void returnMaterial(Materiales materialToReturn, Libreria library, int idLoan) {
 
         for (int i = 0; i < library.getLibraryMaterialsList().size(); i++) {
             if (library.getLibraryMaterialsList().get(i).getIdMaterial() == materialToReturn.getIdMaterial()){
                 materialToReturn.setAvailable(true);
-                userReturning.decrementBorrowedBooks();
+                decrementBorrowedBooks();
+                library.removeLoan(idLoan);
                 System.out.println("Se ha devuelto el libro con exito");
             }
-            else {
-                System.err.println("El libro referenciado no existe en esta libreria");
-            }
         }
+
 
     }
     protected int getBorrowedBooksCount() {
@@ -74,6 +74,16 @@ public abstract class Usuario {
     @Override
     public int hashCode() {
         return Objects.hashCode(getIdUser());
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario{" +
+                "idUser=" + idUser +
+                ", name='" + name + '\'' +
+                ", borrowedBooksCount=" + borrowedBooksCount +
+                ", preferredNotifier=" + preferredNotifier +
+                '}';
     }
 }
 

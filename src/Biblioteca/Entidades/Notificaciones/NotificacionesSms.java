@@ -6,7 +6,7 @@ public class NotificacionesSms implements Notificaciones {
     private String phoneNumber;
 
     @Override
-    public void message(String message) {
+    public void send(String message) {
         System.out.println("Enviando SMS a " + phoneNumber + ": " + message);
     }
 }

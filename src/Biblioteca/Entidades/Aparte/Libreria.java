@@ -97,5 +97,9 @@ public class Libreria {
             }
         }
     }
+
+    public void notifyUpcomingDueDate(Usuario user, String message) {
+        user.receiveLoanReminder(message); // la librería tampoco sabe NADA del canal
+    }
 }
 

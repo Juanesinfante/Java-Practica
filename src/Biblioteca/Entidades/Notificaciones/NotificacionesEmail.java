@@ -8,7 +8,7 @@ public class NotificacionesEmail implements Notificaciones {
     private String emailAdress;
 
     @Override
-    public void message(String message) {
+    public void send(String message) {
         System.out.println("Enviando emial a: " + emailAdress + ":" + message);
     }
 }

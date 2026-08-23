@@ -1,5 +1,5 @@
 package Biblioteca.Interfaces;
 
 public interface Notificaciones {
-    public abstract void message(String message);
+    public abstract void send(String message);
 }

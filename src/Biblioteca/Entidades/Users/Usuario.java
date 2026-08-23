@@ -2,6 +2,7 @@ package Biblioteca.Entidades.Users;
 
 import Biblioteca.Entidades.Aparte.Libreria;
 import Biblioteca.Entidades.Materials.Materiales;
+import Biblioteca.Interfaces.Notificaciones;
 
 import java.util.Objects;
 
@@ -9,6 +10,7 @@ public abstract class Usuario {
     private int idUser;
     private String name;
     private int borrowedBooksCount;
+    private Notificaciones preferredNotifier;
 
     public Usuario(int idUser, String name) {
         this.idUser = idUser;
@@ -49,6 +51,10 @@ public abstract class Usuario {
 
     public String getName() {
         return name;
+    }
+
+    public void receiveLoanReminder(String message) {
+        preferredNotifier.send(message); // no le importa si es email, SMS o WhatsApp
     }
 
     @Override

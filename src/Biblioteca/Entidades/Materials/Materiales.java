@@ -56,4 +56,6 @@ public abstract class Materiales {
                 ", borrowedDaysCounter=" + borrowedDaysCounter +
                 '}';
     }
+
+    public abstract int getMaxLoanableDays();
 }

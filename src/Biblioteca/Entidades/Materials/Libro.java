@@ -20,4 +20,9 @@ public class Libro extends Materiales {
     public String getAutor() {
         return autor;
     }
+
+    @Override
+    public int getMaxLoanableDays(){
+        return MAX_LOANABLE_DAYS;
+    }
 }

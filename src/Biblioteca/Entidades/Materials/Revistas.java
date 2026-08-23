@@ -19,4 +19,9 @@ public class Revistas extends Materiales {
     public String getPublicationMonth() {
         return publicationMonth;
     }
+
+    @Override
+    public int getMaxLoanableDays(){
+        return MAX_LOANABLE_DAYS;
+    }
 }

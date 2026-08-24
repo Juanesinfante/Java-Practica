@@ -37,7 +37,7 @@ public class MainB {
 
         library.addLoan(book, student);
 
-        profesor.receiveLoanReminder("Recuerda devolver el libro");
+        library.notifyUpcomingDueDate(profesor, "Recuerda devolver el libro");
 
         System.out.println("finish");
     }
